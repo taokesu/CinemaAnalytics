@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block crumb %}Продажа билетов{% endblock %}{% block content %}
+<div class="page-head"><div><p class="eyebrow">РАБОЧЕЕ МЕСТО КАССИРА</p><h1>Продажа билетов</h1><p class="muted">Выбери сеанс, чтобы открыть интерактивную схему зала.</p></div><a class="btn outline" href="/tickets">Журнал билетов →</a></div>
+<section class="panel"><div class="panel-heading"><h2>Доступные сеансы</h2></div><div class="show-cards">{% for s in shows %}<a class="show-card" href="/sales/{{s.id}}"><div class="film-marker">▶</div><div class="show-info"><div class="show-title">{{s.film.title}}</div><div class="muted">{{s.starts_at.strftime('%d.%m.%Y · %H:%M')}} · {{s.hall.name}}</div><div class="show-price">от {{s.base_price|price}} ₽</div></div><span class="show-arrow">→</span></a>{% else %}<p class="empty">Нет доступных сеансов. Создай и опубликуй новый сеанс в расписании.</p>{% endfor %}</div></section>
+{% endblock %}

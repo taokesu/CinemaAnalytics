@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block crumb %}Главная{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">ОБЗОР СИСТЕМЫ</p><h1>Панель управления</h1><p class="muted">Основные показатели работы кинотеатра за последние 30 дней.</p></div><a class="btn primary" href="/shows">+ Создать сеанс</a></div>
+<div class="stats-grid">
+ <div class="stat-card"><div class="stat-title">Чистая выручка <span>↗</span></div><div class="stat-number">{{ summary.net|price }} <small>₽</small></div><div class="stat-meta">С учётом оформленных возвратов</div></div>
+ <div class="stat-card"><div class="stat-title">Продано билетов <span>▣</span></div><div class="stat-number">{{ summary.sold_count }}</div><div class="stat-meta">За выбранный период</div></div>
+ <div class="stat-card"><div class="stat-title">Возвраты <span>↶</span></div><div class="stat-number">{{ summary.refunds|price }} <small>₽</small></div><div class="stat-meta">{{ summary.refund_count }} операций возврата</div></div>
+ <div class="stat-card"><div class="stat-title">Заполняемость сеансов <span>◫</span></div><div class="stat-number">{{ summary.occupancy }} <small>%</small></div><div class="stat-meta">Доля действующих билетов</div></div>
+</div>
+<div class="two-col">
+ <section class="panel"><div class="panel-heading"><div><h2>Динамика выручки</h2><p class="muted">Продажи минус возвраты по дням</p></div><a class="text-link" href="/analytics">Все отчёты →</a></div><div class="chart-wrap"><canvas id="revenueChart"></canvas><div class="chart-fallback muted">Для графика требуется подключение к CDN Chart.js; числовые данные доступны в разделе «Отчёты».</div></div></section>
+ <section class="panel"><div class="panel-heading"><h2>Сводка справочников</h2></div><div class="quick-metrics"><div><strong>{{ counts.films }}</strong><span>Фильмов</span></div><div><strong>{{ counts.halls }}</strong><span>Залов</span></div><div><strong>{{ counts.shows }}</strong><span>Всего сеансов</span></div></div><div class="separator"></div><h3>Быстрые действия</h3><div class="action-grid"><a href="/films">+ Добавить фильм</a><a href="/halls">+ Создать зал</a><a href="/sales">→ Продать билет</a><a href="/tickets">↶ Оформить возврат</a></div></section>
+</div>
+<section class="panel"><div class="panel-heading"><div><h2>Ближайшие сеансы</h2><p class="muted">Опубликованные сеансы, доступные для продажи</p></div><a class="text-link" href="/shows">Расписание →</a></div>
+<div class="table-wrap"><table><thead><tr><th>Фильм</th><th>Дата и время</th><th>Зал</th><th>Цена билета</th><th></th></tr></thead><tbody>
+{% for s in shows %}<tr><td><strong>{{s.film.title}}</strong><div class="muted tiny">{{ s.film.genre }}</div></td><td>{{ s.starts_at.strftime('%d.%m.%Y · %H:%M') }}</td><td>{{s.hall.name}}</td><td>{{s.base_price|price}} ₽</td><td><a class="table-action" href="/sales/{{s.id}}">Продать ↗</a></td></tr>
+{% else %}<tr><td colspan="5" class="empty">Пока нет ближайших сеансов. Создай и опубликуй сеанс.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
+{% block scripts %}<script>window.CINEMA_REVENUE={{ summary.daily|tojson }};</script>{% endblock %}
